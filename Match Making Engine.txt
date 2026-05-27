@@ -1,0 +1,25 @@
+Match Making Engine
+
+1) Jo trade chal rha hain energy ka, unki bidding, time slots, bidding engine. Eg: stock exchange. Auction rakhna hain.
+
+2) Price efficiency aur fairness kaise maintain ho rahi hain.
+
+3) Agent making decision on current scenario.
+
+4) 5 entity ke beech kaise trade ho raha hain.
+
+5) Bid price kab tak valid rahega.
+Kya yeh final offer hain, kab tak bidding chalegi, raat m enegy ka price aur din main different.
+
+6) Agent form kaise laayenge.
+
+#####SYSTEM DESIGN
+Docker
+Realtime
+
+
+System design main bidding kaise hogi uska structure. Eg: Stock Market
+
+Transition history ka data.
+
+Backend Maths, NumPy Panda. Match making ke liye.
