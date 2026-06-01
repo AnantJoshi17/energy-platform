@@ -52,7 +52,40 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         })
     ],
 
-    callbacks: {},
+    callbacks: {
+        async signIn({user, account}){
+            if(account?.provider === "google"){
+                await connectDB();
+                const existingUser = await User.findOne({ email: user.email });
+                if (!existingUser) {
+                    const newUser = await User.create({
+                        name: user.name,
+                        email: user.email,
+                        role: "PENDING"
+                    });
+                }
+
+                user.id = existingUser._id.toString();
+            }
+            return true;
+        },
+
+        jwt({token , user}){
+            if(user){
+                token.id = user.id;
+                token.role = user.role;
+            }
+            return token;
+        },
+
+        session({session , token}){
+            if(session.user){
+                session.user.id = token.id as string;
+                session.user.role = token.role as string;
+            }
+            return session;
+        }
+    },
 
     pages: {
         signIn: "/auth/signin",
