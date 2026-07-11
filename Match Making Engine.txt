@@ -11,7 +11,7 @@ Match Making Engine
 5) Bid price kab tak valid rahega.
 Kya yeh final offer hain, kab tak bidding chalegi, raat m enegy ka price aur din main different.
 
-6) Agent form kaise laayenge.
+6). Agent form kaise laayenge.
 
 #####SYSTEM DESIGN
 Docker
