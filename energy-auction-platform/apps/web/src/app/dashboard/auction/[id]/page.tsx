@@ -2,7 +2,7 @@ import AuctionRoom from "@/components/auctionroom";
 import connectDB from "@/lib/mongodb"; 
 import Auction from "@/models/Auction";
 import { getServerSession } from "next-auth";
-import { authOptions } from "../../../auth"; // <-- We must import your config here!
+import { authOptions } from "../../../../auth"; 
 import { redirect } from "next/navigation";
 
 export default async function AuctionPage({ params }: { params: Promise<{ id: string }> }) {
@@ -25,7 +25,7 @@ export default async function AuctionPage({ params }: { params: Promise<{ id: st
 
   if (!auction) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50">
+      <div className="flex items-center justify-center p-12">
         <h1 className="text-3xl font-bold text-red-500">Auction not found!</h1>
       </div>
     );
@@ -35,8 +35,8 @@ export default async function AuctionPage({ params }: { params: Promise<{ id: st
   const realUserId = session.user.email as string;
 
   return (
-    <div className="min-h-screen bg-gray-50 p-10">
-      <h1 className="text-center text-3xl font-bold mb-6">{auction.title}</h1>
+    <div className="p-4 sm:p-6 lg:p-8">
+      <h1 className="text-center text-3xl font-bold mb-6 text-gray-900 dark:text-white">{auction.title}</h1>
       
       {/* Pass the REAL database values to the client component */}
       <AuctionRoom 
